@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игры для детей — 7 игр: шахматы, чтение и бомбермэн</title>
+<meta name="description" content="Каталог браузерных игр для детей 5–8 лет: постеры, ролики, ссылки на игру и репозиторий. Работают на телефоне, планшете и компьютере.">
+<meta name="theme-color" content="#0e1226">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Игры для детей">
+<meta property="og:title" content="Игры для детей — 7 игр">
+<meta property="og:description" content="Шахматы, чтение и неоновый бомбермэн: постеры, ролики, играть и репозиторий — всё на одной странице.">
+<meta property="og:url" content="https://xitromu.github.io/igry/">
+<meta property="og:image" content="https://xitromu.github.io/igry/assets/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xitromu.github.io/igry/assets/cover.jpg">
+<style>
+  :root {
+    --bg: #0e1226;
+    --card: #181d3a;
+    --card2: #1f2547;
+    --ink: #eef0ff;
+    --muted: #9aa3c7;
+    --accent: #ffd166;
+    --play: #2fbf71;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 500px at 50% -100px, #232a55 0%, transparent 60%),
+      var(--bg);
+    color: var(--ink);
+  }
+  header {
+    padding: 28px 18px 10px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 6vw, 34px);
+    letter-spacing: .5px;
+  }
+  header p {
+    margin: 0 auto;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    padding: 20px 18px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--card2), var(--card));
+    border: 1px solid #2a3160;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .media {
+    aspect-ratio: 3 / 4;
+    position: relative;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #3a4488 0%, #232a55 55%, #171c38 100%);
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .media img.cover { object-fit: cover; }
+  .media img.contain { object-fit: contain; padding: 6px; }
+  .media .glyph {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 120px; opacity: .85;
+    text-shadow: 0 6px 30px rgba(0,0,0,.4);
+  }
+  .age {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(10,14,35,.72);
+    border: 1px solid rgba(255,255,255,.18);
+    color: var(--accent);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .body {
+    padding: 14px 16px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    flex: 1;
+  }
+  .body h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+  .body .desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; flex: 1; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    min-width: 0;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px; font-weight: 700;
+    padding: 12px 10px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 46px;
+  }
+  .btn.play { background: var(--play); color: #06240f; }
+  .btn.promo { background: transparent; color: var(--ink); border-color: #3c4680; }
+  .btn.repo, .btn.release { background: transparent; color: var(--muted); border-color: #2a3160; font-weight: 600; }
+  .btn:hover { filter: brightness(1.12); }
+  footer {
+    text-align: center; color: var(--muted); font-size: 13px;
+    padding: 0 18px 30px;
+  }
+  footer a { color: var(--muted); }
+  /* модалка ролика */
+  .modal {
+    position: fixed; inset: 0; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(5,8,20,.88); z-index: 10; padding: 14px;
+  }
+  .modal.open { display: flex; }
+  .modal video {
+    width: min(920px, 100%);
+    max-height: 82vh;
+    border-radius: 14px;
+    background: #000;
+  }
+  .modal .close {
+    position: absolute; top: 14px; right: 18px;
+    font-size: 30px; color: var(--ink); background: none; border: none; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Игры для детей</h1>
+  <p>Браузерные игры для телефона, планшета и компьютера. Эту страницу можно
+     переслать одной ссылкой: в каждой карточке постер, ролик, игра и репозиторий.</p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer>Сделано для нашей семьи · <a href="https://github.com/xitromu">github.com/xitromu</a></footer>
+
+<div class="modal" id="modal">
+  <button class="close" id="modalClose" aria-label="Закрыть">×</button>
+  <video id="modalVideo" controls playsinline preload="none"></video>
+</div>
+
+<script>
+const GAMES = [
+  {
+    title: "BOMBERSYS · Неоновый бомбермэн",
+    age: "6+",
+    desc: "Неоновый бомбермэн в духе автоматов 80–90-х: цепные взрывы, бонусы, змеи и особые враги, босс каждые пять уровней. Вдвоём на планшете или одной клавиатуре.",
+    play: "https://xitromu.github.io/BOMBI_CHEL/",
+    poster: "https://xitromu.github.io/BOMBI_CHEL/promo/poster.jpg", posterMode: "contain",
+    promo: "https://xitromu.github.io/BOMBI_CHEL/promo/out/BOMBERSYS-promo.mp4",
+    release: "https://github.com/xitromu/BOMBI_CHEL/releases/latest",
+    repo: "https://github.com/xitromu/BOMBI_CHEL"
+  },
+  {
+    title: "Азбука с Манашем",
+    age: "5–7 лет",
+    desc: "Все 33 печатные буквы: звуки, слова, картинки и мини-игры. Мандаринки за задания и подарки капибаре Манашу.",
+    play: "https://xitromu.github.io/azbuka-manash/",
+    poster: "https://xitromu.github.io/azbuka-manash/promo/poster.jpg", posterMode: "cover",
+    promo: "https://xitromu.github.io/azbuka-manash/promo/out/Azbuka_Manash_promo_720p.mp4",
+    release: "https://github.com/xitromu/azbuka-manash/releases/latest",
+    repo: "https://github.com/xitromu/azbuka-manash"
+  },
+  {
+    title: "Читаем с Ори",
+    age: "5–7 лет",
+    desc: "104 урока от первых букв до самостоятельного чтения: слоги, ударение, предложения и четыре истории. Сова Ори и трое инопланетян.",
+    play: "https://xitromu.github.io/azbuka-ori/",
+    poster: "https://xitromu.github.io/azbuka-ori/promo/poster-azbuka-ori-720p-vertical.jpg", posterMode: "cover",
+    promo: "https://xitromu.github.io/azbuka-ori/promo/promo-azbuka-ori-720p-vertical.mp4",
+    release: "https://github.com/xitromu/azbuka-ori/releases/latest",
+    repo: "https://github.com/xitromu/azbuka-ori"
+  },
+  {
+    title: "Детишки-шахматишки",
+    age: "5–8 лет",
+    desc: "Четыре части: знакомство с фигурами, шах и мат, защита и вилки, пешечный бой с ленивцами, зебрами и львами. Ведущая — Лягуха-Малюха.",
+    play: "https://xitromu.github.io/detishki-chess/",
+    poster: "https://xitromu.github.io/detishki-chess/promo/poster.jpg", posterMode: "cover",
+    promo: "https://xitromu.github.io/detishki-chess/promo/out/Detishki_promo_720p.mp4",
+    release: "https://github.com/xitromu/detishki-chess/releases/latest",
+    repo: "https://github.com/xitromu/detishki-chess"
+  },
+  {
+    title: "Шахматы с Леоном",
+    age: "6+",
+    desc: "100 уроков: клетки и фигуры, шах, мат, рокировка, тактика и мини-игры. Ведущий — хамелеон Леон, голос записан.",
+    play: "https://xitromu.github.io/chess-leon/",
+    poster: "https://xitromu.github.io/chess-leon/promo/poster-chess-leon.jpg", posterMode: "cover",
+    promo: "https://xitromu.github.io/chess-leon/promo/out/Chess_Leon_promo_720p.mp4",
+    release: "https://github.com/xitromu/chess-leon/releases/latest",
+    repo: "https://github.com/xitromu/chess-leon"
+  },
+  {
+    title: "Волшебные шахматы 2 · Подводный мир",
+    age: "5–8 лет",
+    desc: "68 уроков в 7 разделах: ходы фигур, мат в один ход, тактика. Ведущая — акула-молот Молотуша.",
+    play: "https://xitromu.github.io/chess-2/",
+    poster: "https://xitromu.github.io/chess-2/promo/poster.jpg", posterMode: "cover",
+    promo: "https://xitromu.github.io/chess-2/promo/out/Chess_2_promo_720p.mp4",
+    release: "https://github.com/xitromu/chess-2/releases/latest",
+    repo: "https://github.com/xitromu/chess-2"
+  },
+  {
+    title: "Chess Kombat · Фантастический зоопарк",
+    age: "5–8 лет",
+    desc: "Команда из пяти вязаных друзей-героев побеждает 50 боссов в шахматных партиях — ярус за ярусом: от смешных зверят до врагов в полной броне с оружием. Каждый босс знает свой дебют; в бою помогают подсказки, оценка позиции и разбор партии, а за победы ждут крупные призы в стиле Pixar и магазин на 110 товаров, включая пять живых блюд с особыми механиками.",
+    play: "https://xitromu.github.io/chess-kombat-3/",
+    poster: "https://xitromu.github.io/chess-kombat-3/promo/poster.jpg", posterMode: "cover",
+    promo: "https://xitromu.github.io/chess-kombat-3/promo/promo-chess-kombat-720p-vertical.mp4",
+    release: "https://github.com/xitromu/chess-kombat-3/releases/latest",
+    repo: "https://github.com/xitromu/chess-kombat-3"
+  }
+];
+
+const grid = document.getElementById("grid");
+for (const g of GAMES) {
+  const card = document.createElement("article");
+  card.className = "card";
+  const media = g.poster
+    ? `<img class="${g.posterMode === "cover" ? "cover" : "contain"}" src="${g.poster}" alt="Постер: ${g.title}" loading="lazy">`
+    : `<div class="glyph">${g.glyph || "🎮"}</div>`;
+  const promoBtn = g.promo
+    ? `<a href="#" class="btn promo" data-video="${g.promo}">🎬 Ролик</a>` : "";
+  card.innerHTML = `
+    <div class="media"><span class="age">${g.age}</span>${media}</div>
+    <div class="body">
+      <h2>${g.title}</h2>
+      <p class="desc">${g.desc}</p>
+      <div class="btns">
+        <a class="btn play" href="${g.play}" target="_blank" rel="noopener">▶ Играть</a>
+        ${promoBtn}
+        <a class="btn repo" href="${g.repo}" target="_blank" rel="noopener" title="Репозиторий на GitHub">💻 Репозиторий</a>
+        <a class="btn release" href="${g.release}" target="_blank" rel="noopener">📦 Релиз</a>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+}
+
+const modal = document.getElementById("modal");
+const video = document.getElementById("modalVideo");
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-video]");
+  if (btn) {
+    e.preventDefault();
+    video.src = btn.dataset.video;
+    modal.classList.add("open");
+    video.play().catch(() => {});
+  }
+});
+function closeModal() {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  modal.classList.remove("open");
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>

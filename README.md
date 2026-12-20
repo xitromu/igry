@@ -10,7 +10,7 @@
 
 | Игра | Страница | Репозиторий |
 |---|---|---|
-| BOMBERSYS · Неоновый бомбермэн | https://xitromu.github.io/BOMBI_CHEL/ | https://github.com/xitromu/BOMBI_CHEL |
+| БОМБИЧЕЛ · Неоновый бомбермэн | https://xitromu.github.io/BOMBI_CHEL/ | https://github.com/xitromu/BOMBI_CHEL |
 | Азбука с Манашем | https://xitromu.github.io/azbuka-manash/ | https://github.com/xitromu/azbuka-manash |
 | Читаем с Ори | https://xitromu.github.io/azbuka-ori/ | https://github.com/xitromu/azbuka-ori |
 | Детишки-шахматишки | https://xitromu.github.io/detishki-chess/ | https://github.com/xitromu/detishki-chess |

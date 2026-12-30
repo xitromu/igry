@@ -17,6 +17,7 @@
 | Шахматы с Леоном | https://xitromu.github.io/chess-leon/ | https://github.com/xitromu/chess-leon |
 | Волшебные шахматы 2 · Подводный мир | https://xitromu.github.io/chess-2/ | https://github.com/xitromu/chess-2 |
 | Chess Kombat · Фантастический зоопарк | https://xitromu.github.io/chess-kombat-3/ | https://github.com/xitromu/chess-kombat-3 |
+| Ферма Герасима | https://xitromu.github.io/ferma-gerasim/ | https://github.com/xitromu/ferma-gerasim |
 
 ## Как устроено
 

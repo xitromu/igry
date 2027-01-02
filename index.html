@@ -100,6 +100,16 @@
     padding: 4px 10px; border-radius: 999px;
     backdrop-filter: blur(4px);
   }
+  .ver {
+    position: absolute; top: 10px; right: 10px;
+    z-index: 1;
+    background: rgba(10,14,35,.72);
+    border: 1px solid rgba(255,255,255,.18);
+    color: #d8e6ff;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
   .body {
     padding: 14px 16px 16px;
     display: flex; flex-direction: column; gap: 10px;
@@ -167,6 +177,7 @@
 const GAMES = [
   {
     title: "БОМБИЧЕЛ · Неоновый бомбермэн",
+    version: "1.3.0",
     age: "6+",
     desc: "Неоновый бомбермэн в духе автоматов 80–90-х: цепные взрывы, бонусы, змеи и особые враги, босс каждые пять уровней. Вдвоём на планшете или одной клавиатуре.",
     play: "https://xitromu.github.io/BOMBI_CHEL/",
@@ -177,6 +188,7 @@ const GAMES = [
   },
   {
     title: "Азбука с Манашем",
+    version: "1.0.0",
     age: "5–7 лет",
     desc: "Все 33 печатные буквы: звуки, слова, картинки и мини-игры. Мандаринки за задания и подарки капибаре Манашу.",
     play: "https://xitromu.github.io/azbuka-manash/",
@@ -187,6 +199,7 @@ const GAMES = [
   },
   {
     title: "Читаем с Ори",
+    version: "3.0.3",
     age: "5–7 лет",
     desc: "104 урока от первых букв до самостоятельного чтения: слоги, ударение, предложения и четыре истории. Сова Ори и трое инопланетян.",
     play: "https://xitromu.github.io/azbuka-ori/",
@@ -197,6 +210,7 @@ const GAMES = [
   },
   {
     title: "Детишки-шахматишки",
+    version: "1.1.0",
     age: "5–8 лет",
     desc: "Четыре части: знакомство с фигурами, шах и мат, защита и вилки, пешечный бой с ленивцами, зебрами и львами. Ведущая — Лягуха-Малюха.",
     play: "https://xitromu.github.io/detishki-chess/",
@@ -207,6 +221,7 @@ const GAMES = [
   },
   {
     title: "Шахматы с Леоном",
+    version: "2.3.0",
     age: "6+",
     desc: "100 уроков: клетки и фигуры, шах, мат, рокировка, тактика и мини-игры. Ведущий — хамелеон Леон, голос записан.",
     play: "https://xitromu.github.io/chess-leon/",
@@ -217,6 +232,7 @@ const GAMES = [
   },
   {
     title: "Волшебные шахматы 2 · Подводный мир",
+    version: "1.0.0",
     age: "5–8 лет",
     desc: "68 уроков в 7 разделах: ходы фигур, мат в один ход, тактика. Ведущая — акула-молот Молотуша.",
     play: "https://xitromu.github.io/chess-2/",
@@ -227,6 +243,7 @@ const GAMES = [
   },
   {
     title: "Chess Kombat · Фантастический зоопарк",
+    version: "1.8.2",
     age: "5–8 лет",
     desc: "Пять вязаных героев против 50 боссов в шахматных боях. Подсказки, разбор партий, награды за победы и магазин на 115 товаров.",
     play: "https://xitromu.github.io/chess-kombat-3/",
@@ -237,6 +254,7 @@ const GAMES = [
   },
   {
     title: "Ферма Герасима",
+    version: "1.2.2",
     age: "6+",
     desc: "Девять разделов по 25 заданий: счёт до 20, 40 и 100, устный счёт, умножение и таблица, всегда доступные примерчики по открытым разделам. Монетки-мелочь с разлётом и слиянием, копилка-игра, медали, 13 зон, 17 животных, счёты-рамка и счёт вслух. Герасим озвучивает задания и награду, рядом пёс Пират.",
     play: "https://xitromu.github.io/ferma-gerasim/",
@@ -256,8 +274,9 @@ for (const g of GAMES) {
     : `<div class="glyph">${g.glyph || "🎮"}</div>`;
   const promoBtn = g.promo
     ? `<a href="#" class="btn promo" data-video="${g.promo}">🎬 Ролик</a>` : "";
+  const verBadge = g.version ? `<span class="ver">v${g.version}</span>` : "";
   card.innerHTML = `
-    <div class="media"><span class="age">${g.age}</span>${media}</div>
+    <div class="media"><span class="age">${g.age}</span>${verBadge}${media}</div>
     <div class="body">
       <h2>${g.title}</h2>
       <p class="desc">${g.desc}</p>
